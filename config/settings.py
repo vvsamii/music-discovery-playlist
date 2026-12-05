@@ -29,8 +29,12 @@ SECRET_KEY = 'django-insecure-76f*fvnr7_s$ywp3cut1w_$$*2+#jp#m+e+d$n(=w$0a4)($=i
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
 AUTH_USER_MODEL = "music.AppUser"
 
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
