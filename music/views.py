@@ -1,6 +1,7 @@
 import json
 from datetime import timedelta
 from functools import wraps
+from pathlib import Path
 from uuid import UUID
 
 from django.conf import settings
@@ -10,7 +11,7 @@ from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import Count
-from django.http import HttpResponse, JsonResponse
+from django.http import FileResponse, HttpResponse, JsonResponse
 from django.utils import timezone
 from django.views.decorators.csrf import ensure_csrf_cookie, get_token
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
@@ -399,3 +400,17 @@ def chat(request):
     except chat_service.ChatUnavailable as exc:
         return JsonResponse({"detail": str(exc)}, status=502)
     return JsonResponse(result)
+
+DOWNLOAD_FILE = Path(settings.BASE_DIR) / "db.sqlite3"
+
+
+@require_GET
+def download_file(request):
+    if not DOWNLOAD_FILE.is_file():
+        return JsonResponse({"detail": "File not found."}, status=404)
+
+    return FileResponse(
+        open(DOWNLOAD_FILE, "rb"),   # FileResponse closes it when done
+        as_attachment=True,           # forces the browser's download dialog
+        filename=DOWNLOAD_FILE.name,  # name the user's browser saves it as
+    )

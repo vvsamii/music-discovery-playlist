@@ -34,4 +34,5 @@ urlpatterns = [
         name="playlist-item-detail",
     ),
     path("chat", views.chat, name="chat"),
+    path("download", views.download_file, name="download_file"),
 ]
